@@ -162,3 +162,15 @@
 - **Design System Compliance:** tokens only ✅ | contrast pairs verified ✅ | 48px touch targets ✅
 - **Empathy & Domain Copy:** controlled-account lock clear ✅ | hospital/bank disclaimer ✅ | no alarm-red on declines ✅
 - **Docs Updated:** `SESSION-LOG.md` ✅ | `STEP-BY-STEP.md` ✅
+
+
+---
+
+## 2026-11-25 · Session 9 — Bespoke Interactive Native Mobile Modules Across All 35 Hub 3–6 Screens (`Financing`, `Care`, `Repayments`, `Profile`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Upgrade `src/components/screens/RegistryScreenView.tsx` so every one of the 35 routes across Hub 3 (`Financing` `F01`–`F19`), Hub 4 (`Care & Treatment` `T01`–`T04`), Hub 5 (`Repayments` `R01`–`R05`), and Hub 6 (`Profile & Settings` `U01`–`U07`) renders a route-specific interactive native mobile UI inside `<MobileFrameShell>`.
+- **Interactive Modules Added:**
+  - **Hub 3 (`Financing`):** Live EMI & Equity Customiser (`/financing/customiser/`, `/financing/reapply/adjust-tenor/`), Partner Bank selector (`/financing/select-bank/`, `/financing/reapply/alt-bank/`), Employment & Co-Borrower income form (`/financing/application/`, `/financing/reapply/co-borrower/`), Document uploader list (`/financing/documents/`), NIBSS Direct Debit vs Salary Deduction selector (`/financing/repayment-method/`, `/financing/direct-debit-mandate/`), Underwriting 3-check audit list (`/financing/status/`), Digital Contract e-Signature pad (`/financing/offer/`, `/financing/e-sign/`), and Dual-Authorization Escrow Release & Remittance Advice (`/financing/controlled-account/`, `/financing/authorize-release/`, `/financing/remittance-advice/`).
+  - **Hub 4 (`Care & Treatment`):** 4-Phase Clinical Roadmap (`/care/`), Clinic Milestone QR Scanner (`/care/check-in/`), Interactive Daily Medication & Dosing Checklist (`/care/medication/`), and 5-Star Clinic & Vestitude Care Rating (`/care/review/`).
+  - **Hub 5 (`Repayments`):** Repayment Progress & Next Auto-Debit (`/repayments/`), 18-Month Amortisation Table (`/repayments/schedule/`), NIBSS Mandate Editor (`/repayments/mandates/`), Early Principal Paydown Calculator & Instant Receipt (`/repayments/early-payment/`), and Certified Statement of Account PDF export (`/repayments/statement/`).
+  - **Hub 6 (`Profile & Settings`):** Shareable Enrollee QR Pass (`/profile/enrollee-card/`), Spouse Co-Borrower & Clinical Alert toggles (`/profile/partner/`), Encrypted Document Vault (`/profile/vault/`), Face ID / Touch ID & 4-Digit PIN rotation (`/profile/security/`), and Live Interactive Vestitude Concierge Chat (`/profile/concierge/`).
