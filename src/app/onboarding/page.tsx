@@ -15,27 +15,34 @@ export default function OnboardingPage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const current = ONBOARDING_SLIDES[activeSlide];
 
-  return (
-    <MobileFrameShell screen={screen} hideBottomTabs hideTopBar cleanWhite>
-      {/* Desktop Stage Quick Switcher for All 3 Pages */}
-      <div className="hidden sm:flex items-center gap-1 fixed bottom-5 left-6 z-30 p-1 rounded-full bg-navy-900/90 border border-navy-700/80 shadow-xl backdrop-blur-md">
-        {ONBOARDING_SLIDES.map((s, idx) => (
-          <button
-            key={s.slug}
-            type="button"
-            onClick={() => setActiveSlide(idx)}
-            className={[
-              "px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer",
-              activeSlide === idx
-                ? "bg-teal-400 text-navy-900 shadow-xs"
-                : "text-navy-200 hover:text-neutral-0",
-            ].join(" ")}
-          >
-            {s.number}. {s.number === 1 ? "Care & Repay" : s.number === 2 ? "Accredited AFRH" : "Controlled Escrow"}
-          </button>
-        ))}
-      </div>
+  const stageSwitcher = (
+    <div className="flex items-center gap-1 p-1 rounded-full bg-navy-900/90 border border-navy-700/80 shadow-xl backdrop-blur-md">
+      {ONBOARDING_SLIDES.map((s, idx) => (
+        <button
+          key={s.slug}
+          type="button"
+          onClick={() => setActiveSlide(idx)}
+          className={[
+            "px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
+            activeSlide === idx
+              ? "bg-teal-400 text-navy-900 shadow-xs"
+              : "text-navy-200 hover:text-neutral-0",
+          ].join(" ")}
+        >
+          {s.number}. {s.number === 1 ? "Care & Repay" : s.number === 2 ? "Accredited AFRH" : "Controlled Escrow"}
+        </button>
+      ))}
+    </div>
+  );
 
+  return (
+    <MobileFrameShell
+      screen={screen}
+      hideBottomTabs
+      hideTopBar
+      cleanWhite
+      stageBottomLeft={stageSwitcher}
+    >
       <OnboardingSlideView
         slide={current}
         onSelectSlide={setActiveSlide}

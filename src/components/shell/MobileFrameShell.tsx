@@ -84,6 +84,7 @@ export interface MobileFrameShellProps {
   cleanWhite?: boolean;
   customTitle?: string;
   stickyFooter?: React.ReactNode;
+  stageBottomLeft?: React.ReactNode;
 }
 
 const PHONE_CANONICAL_WIDTH = 375;
@@ -103,6 +104,7 @@ export function MobileFrameShell({
   cleanWhite = false,
   customTitle,
   stickyFooter,
+  stageBottomLeft,
 }: MobileFrameShellProps) {
   const pathname = usePathname() || "/";
   const normalizedPath = pathname.endsWith("/") ? pathname : `${pathname}/`;
@@ -185,6 +187,20 @@ export function MobileFrameShell({
           </p>
         </div>
       </div>
+
+      {/* Optional Floating Bottom-Left Stage Control (Anchored to Viewport, Outside Scaled Phone) */}
+      {stageBottomLeft && (
+        <div
+          style={
+            stageState.isDesktop
+              ? { transform: `scale(${hudScale})`, transformOrigin: "bottom left" }
+              : undefined
+          }
+          className="hidden sm:flex items-center fixed bottom-5 left-6 z-30"
+        >
+          {stageBottomLeft}
+        </div>
+      )}
 
       {/* Floating Bottom-Right Screen Switcher Pill (Unobtrusive so the Phone is the Hero) */}
       <div

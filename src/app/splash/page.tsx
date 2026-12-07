@@ -37,36 +37,43 @@ export default function SplashScreenPage() {
     setPhase(next);
   };
 
-  return (
-    <MobileFrameShell screen={screen} hideBottomTabs hideTopBar splashFade>
-      {/* Desktop Stage Preview Switcher (Outside the Phone Frame for Screen Design QA) */}
-      <div className="hidden sm:flex items-center gap-1.5 fixed bottom-5 left-6 z-30 p-1 rounded-full bg-navy-900/90 border border-navy-700/80 shadow-xl backdrop-blur-md">
-        <button
-          type="button"
-          onClick={() => selectPhase("intro")}
-          className={[
-            "px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer",
-            phase === "intro"
-              ? "bg-teal-400 text-navy-900 shadow-xs"
-              : "text-navy-200 hover:text-neutral-0",
-          ].join(" ")}
-        >
-          1. Splash Intro
-        </button>
-        <button
-          type="button"
-          onClick={() => selectPhase("welcome")}
-          className={[
-            "px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer",
-            phase === "welcome"
-              ? "bg-teal-400 text-navy-900 shadow-xs"
-              : "text-navy-200 hover:text-neutral-0",
-          ].join(" ")}
-        >
-          2. Welcome Screen
-        </button>
-      </div>
+  const stageSwitcher = (
+    <div className="flex items-center gap-1.5 p-1 rounded-full bg-navy-900/90 border border-navy-700/80 shadow-xl backdrop-blur-md">
+      <button
+        type="button"
+        onClick={() => selectPhase("intro")}
+        className={[
+          "px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
+          phase === "intro"
+            ? "bg-teal-400 text-navy-900 shadow-xs"
+            : "text-navy-200 hover:text-neutral-0",
+        ].join(" ")}
+      >
+        1. Splash Intro
+      </button>
+      <button
+        type="button"
+        onClick={() => selectPhase("welcome")}
+        className={[
+          "px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap",
+          phase === "welcome"
+            ? "bg-teal-400 text-navy-900 shadow-xs"
+            : "text-navy-200 hover:text-neutral-0",
+        ].join(" ")}
+      >
+        2. Welcome Screen
+      </button>
+    </div>
+  );
 
+  return (
+    <MobileFrameShell
+      screen={screen}
+      hideBottomTabs
+      hideTopBar
+      splashFade
+      stageBottomLeft={stageSwitcher}
+    >
       {/* Screen Container */}
       <div className="relative flex-1 flex flex-col w-full h-full overflow-hidden bg-neutral-0">
         {/* PHASE 1: Pure Brand Splash Intro (Left Inspiration Screen) */}

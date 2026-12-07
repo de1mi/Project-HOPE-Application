@@ -425,3 +425,14 @@
 - **Files Modified:**
   - `src/components/shell/MobileFrameShell.tsx` — Locked the desktop/tablet chassis to canonical `sm:w-[375px] sm:h-[790px]`, added a `resize` + `visualViewport` listener scaling the chassis proportionally to fit ~86% of viewport height (`Math.max(0.35, Math.min(1, (vh * 0.86) / 790, (vw * 0.9) / 375))`), proportionally scaled the desktop corner HUD badges (`ProjectHope Mobile` watermark and `All Screens` pill), locked the outer desktop stage to `h-[100dvh] overflow-hidden`, and aligned the hardware side buttons flush against the titanium bezel (`-left-[3px]` / `-right-[3px]`).
 - **Verification:** `npm run typecheck` (`tsc --noEmit`) passed with 0 errors; `npm run build` exported all 76/76 static pages cleanly.
+
+
+---
+
+## 2026-12-07 · Session 28 — Anchor Stage Switcher Pills Outside Scaled Phone Chassis (`stageBottomLeft`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Move the desktop quick-switcher pills on `/onboarding/` (`1. Care & Repay` | `2. Accredited AFRH` | `3. Controlled Escrow`) and `/splash/` (`1. Splash Intro` | `2. Welcome Screen`) out of the CSS-transformed phone container so they anchor cleanly at the far bottom-left of the browser viewport (`fixed bottom-5 left-6`).
+- **Files Modified:**
+  - `src/components/shell/MobileFrameShell.tsx` — Added `stageBottomLeft` slot rendered outside the scaled phone wrapper at `fixed bottom-5 left-6 z-30` with proportional `hudScale` (`origin-bottom-left`).
+  - `src/app/onboarding/page.tsx` & `src/app/splash/page.tsx` — Passed stage quick-switcher pills via `stageBottomLeft`.
+- **Verification:** `npm run typecheck` (`tsc --noEmit`) and `npm run build` (76/76 static pages exported) passed with 0 errors.
