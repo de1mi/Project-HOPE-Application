@@ -415,3 +415,13 @@
 - **Design System Compliance:** CSS styling tokens confined to `src/styles/tokens.css` ✅ | contrast pairs preserved ✅ | 48px touch targets ✅
 - **Empathy & Domain Copy:** controlled-account lock clear ✅ | hospital/bank separation clear ✅ | no alarm-red (`danger-*`/`red-*`) on financing declines ✅ | unapproved partner bank names removed from public UI copy ✅
 - **Docs Updated:** `SESSION-LOG.md` ✅ | `STEP-BY-STEP.md` ✅
+
+
+---
+
+## 2026-12-07 · Session 27 — Viewport-Adaptive Canonical Phone Stage Scaling (`MobileFrameShell`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Ensure the desktop/tablet iPhone prototype chassis (`375 × 790`) always preserves its true tall iPhone proportions and clean stage framing across any laptop screen height, OS display scaling, or browser zoom level (matching the user's preferred 67%-zoom framing at 100% zoom), while remaining full-bleed on real mobile devices (`< 640px`).
+- **Files Modified:**
+  - `src/components/shell/MobileFrameShell.tsx` — Locked the desktop/tablet chassis to canonical `sm:w-[375px] sm:h-[790px]`, added a `resize` + `visualViewport` listener scaling the chassis proportionally to fit ~86% of viewport height (`Math.max(0.35, Math.min(1, (vh * 0.86) / 790, (vw * 0.9) / 375))`), proportionally scaled the desktop corner HUD badges (`ProjectHope Mobile` watermark and `All Screens` pill), locked the outer desktop stage to `h-[100dvh] overflow-hidden`, and aligned the hardware side buttons flush against the titanium bezel (`-left-[3px]` / `-right-[3px]`).
+- **Verification:** `npm run typecheck` (`tsc --noEmit`) passed with 0 errors; `npm run build` exported all 76/76 static pages cleanly.

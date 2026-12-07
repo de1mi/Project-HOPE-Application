@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -86,6 +86,13 @@ export interface MobileFrameShellProps {
   stickyFooter?: React.ReactNode;
 }
 
+const PHONE_CANONICAL_WIDTH = 375;
+const PHONE_CANONICAL_HEIGHT = 790;
+const DESKTOP_STAGE_BREAKPOINT = 640;
+
+const useIsomorphicLayoutEffect =
+  typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
 export function MobileFrameShell({
   screen,
   children,
@@ -106,15 +113,63 @@ export function MobileFrameShell({
     APP_SCREENS_REGISTRY[0];
 
   const [navigatorOpen, setNavigatorOpen] = useState(false);
+  const [stageState, setStageState] = useState<{
+    ready: boolean;
+    isDesktop: boolean;
+    scale: number;
+  }>({
+    ready: false,
+    isDesktop: true,
+    scale: 0.78,
+  });
+
+  useIsomorphicLayoutEffect(() => {
+    const updateStageScale = () => {
+      const vw = window.visualViewport?.width ?? window.innerWidth;
+      const vh = window.visualViewport?.height ?? window.innerHeight;
+
+      if (vw < DESKTOP_STAGE_BREAKPOINT) {
+        setStageState({ ready: true, isDesktop: false, scale: 1 });
+        return;
+      }
+
+      // Lock the canonical 375x790 iPhone chassis and scale proportionally to fit ~86%
+      // of the viewport height so the full mobile screen stays framed consistently
+      // across any laptop resolution, OS DPI scaling, or browser zoom level.
+      const scaleByHeight = (vh * 0.86) / PHONE_CANONICAL_HEIGHT;
+      const scaleByWidth = (vw * 0.9) / PHONE_CANONICAL_WIDTH;
+      const nextScale = Math.max(0.35, Math.min(1, scaleByHeight, scaleByWidth));
+
+      setStageState({ ready: true, isDesktop: true, scale: nextScale });
+    };
+
+    updateStageScale();
+    window.addEventListener("resize", updateStageScale);
+    const vv = window.visualViewport;
+    vv?.addEventListener("resize", updateStageScale);
+
+    return () => {
+      window.removeEventListener("resize", updateStageScale);
+      vv?.removeEventListener("resize", updateStageScale);
+    };
+  }, []);
 
   const isRootHub = ROOT_HUB_ROUTES.has(normalizedPath);
   const showTabs = !hideBottomTabs && resolvedScreen.hub !== "pre-auth";
   const displayTitle = customTitle ?? resolvedScreen.title;
+  const hudScale = Math.max(0.76, Math.min(1, stageState.scale * 1.08));
 
   return (
-    <div className="min-h-screen lg:h-screen lg:overflow-hidden bg-[radial-gradient(ellipse_at_top,#101B6E_0%,#05092E_55%,#020418_100%)] flex items-center justify-center relative select-none sm:p-3">
+    <div className="h-[100dvh] w-full overflow-hidden bg-[radial-gradient(ellipse_at_top,#101B6E_0%,#05092E_55%,#020418_100%)] flex items-center justify-center relative select-none">
       {/* Subtle Top-Left Brand Watermark on Desktop Stage */}
-      <div className="hidden lg:flex items-center gap-3 fixed top-5 left-6 z-20">
+      <div
+        style={
+          stageState.isDesktop
+            ? { transform: `scale(${hudScale})`, transformOrigin: "top left" }
+            : undefined
+        }
+        className="hidden lg:flex items-center gap-3 fixed top-5 left-6 z-20"
+      >
         <img
           src="/brand/projecthope-mark-reversed.svg"
           alt="ProjectHope"
@@ -132,7 +187,14 @@ export function MobileFrameShell({
       </div>
 
       {/* Floating Bottom-Right Screen Switcher Pill (Unobtrusive so the Phone is the Hero) */}
-      <div className="hidden sm:flex items-center gap-2 fixed bottom-5 right-6 z-30">
+      <div
+        style={
+          stageState.isDesktop
+            ? { transform: `scale(${hudScale})`, transformOrigin: "bottom right" }
+            : undefined
+        }
+        className="hidden sm:flex items-center gap-2 fixed bottom-5 right-6 z-30"
+      >
         <button
           type="button"
           onClick={() => setNavigatorOpen(true)}
@@ -224,30 +286,44 @@ export function MobileFrameShell({
         </div>
       )}
 
-      {/* Realistic iPhone 15 Pro Hardware Chassis */}
-      <div className="relative flex items-center justify-center w-full sm:w-auto">
+      {/* Realistic iPhone 15 Pro Hardware Chassis (Canonical 375x790 scaled cleanly to viewport on desktop) */}
+      <div
+        style={
+          stageState.isDesktop
+            ? {
+                transform: `scale(${stageState.scale})`,
+                transformOrigin: "center center",
+              }
+            : undefined
+        }
+        className={[
+          "relative flex items-center justify-center shrink-0 transition-opacity duration-150",
+          stageState.isDesktop ? "w-auto h-auto" : "w-full h-full",
+          stageState.ready ? "opacity-100" : "opacity-0",
+        ].join(" ")}
+      >
         {/* Hardware Side Buttons (Desktop/Tablet only) */}
         <div
-          className="hidden sm:block absolute -left-[13px] top-28 w-[3px] h-7 bg-navy-700 rounded-l-sm"
+          className="hidden sm:block absolute -left-[3px] top-28 w-[3px] h-7 bg-navy-700 rounded-l-sm"
           aria-hidden="true"
         />
         <div
-          className="hidden sm:block absolute -left-[13px] top-40 w-[3px] h-12 bg-navy-700 rounded-l-sm"
+          className="hidden sm:block absolute -left-[3px] top-40 w-[3px] h-12 bg-navy-700 rounded-l-sm"
           aria-hidden="true"
         />
         <div
-          className="hidden sm:block absolute -left-[13px] top-56 w-[3px] h-12 bg-navy-700 rounded-l-sm"
+          className="hidden sm:block absolute -left-[3px] top-56 w-[3px] h-12 bg-navy-700 rounded-l-sm"
           aria-hidden="true"
         />
         <div
-          className="hidden sm:block absolute -right-[13px] top-44 w-[3px] h-16 bg-navy-700 rounded-r-sm"
+          className="hidden sm:block absolute -right-[3px] top-44 w-[3px] h-16 bg-navy-700 rounded-r-sm"
           aria-hidden="true"
         />
 
         {/* Metallic Outer Frame & Inner OLED Screen */}
         <div
           className={[
-            "w-full sm:w-[375px] h-screen sm:h-[calc(100vh-24px)] sm:max-h-[790px]",
+            "w-full h-full sm:w-[375px] sm:h-[790px]",
             "sm:rounded-[50px] sm:p-[10px] sm:bg-gradient-to-b sm:from-[var(--bezel-top)] sm:via-[var(--bezel-mid)] sm:to-[var(--bezel-bottom)]",
             "sm:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.14)]",
             "flex flex-col overflow-hidden",
