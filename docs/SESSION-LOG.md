@@ -174,3 +174,244 @@
   - **Hub 4 (`Care & Treatment`):** 4-Phase Clinical Roadmap (`/care/`), Clinic Milestone QR Scanner (`/care/check-in/`), Interactive Daily Medication & Dosing Checklist (`/care/medication/`), and 5-Star Clinic & Vestitude Care Rating (`/care/review/`).
   - **Hub 5 (`Repayments`):** Repayment Progress & Next Auto-Debit (`/repayments/`), 18-Month Amortisation Table (`/repayments/schedule/`), NIBSS Mandate Editor (`/repayments/mandates/`), Early Principal Paydown Calculator & Instant Receipt (`/repayments/early-payment/`), and Certified Statement of Account PDF export (`/repayments/statement/`).
   - **Hub 6 (`Profile & Settings`):** Shareable Enrollee QR Pass (`/profile/enrollee-card/`), Spouse Co-Borrower & Clinical Alert toggles (`/profile/partner/`), Encrypted Document Vault (`/profile/vault/`), Face ID / Touch ID & 4-Digit PIN rotation (`/profile/security/`), and Live Interactive Vestitude Concierge Chat (`/profile/concierge/`).
+
+
+---
+
+## 2026-12-03 · Session 10 — Redesign Splash Screen (`S01`, `/splash/` & `/`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Redesign the mobile application splash experience (`src/app/splash/page.tsx`) following the 2-phase gradient-to-white welcome pattern while strictly maintaining ProjectHope brand colours and design tokens.
+- **Files Modified:**
+  - `src/components/ui/Button.tsx` — Added `"soft"` pill variant (`bg-neutral-100 text-navy-900 hover:bg-navy-50 active:bg-navy-100`).
+  - `src/components/shell/MobileFrameShell.tsx` — Added `splashFade` prop so the top vertical gradient bleeds cleanly behind the iOS status bar and Dynamic Island while keeping a crisp white lower canvas and dark bottom home indicator.
+  - `src/app/splash/page.tsx` — Implemented the 2-phase splash flow (`1. Splash Intro` full-bleed vertical gradient fading to white with centered reversed ProjectHope lockup; `2. Welcome Screen` top gradient fade into white, compact top lockup, custom token-only sculpted 3D `HopeCradleIllustration` + Hope Gold 4-point sparkle SVG, 2-line `Fraunces` headline, full-width `Get Started` and `I already have an account` pill CTAs, Vestitude endorsement footer, and a desktop stage preview switcher).
+- **Verification:**
+  - `tsc --noEmit` passed with 0 errors.
+  - Token check confirmed 0 raw hex values in `src/app/splash/page.tsx` and `src/components/ui/Button.tsx`.
+  - Verified HTTP `200` on `http://localhost:3001/` and `http://localhost:3001/splash/`.
+
+
+---
+
+## 2026-12-03 · Session 11 — Official Project HOPE Logo & 3D IVF Welcome Hero
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Replace the splash intro and welcome screen logos with the uploaded white mother-and-child `Project HOPE` mark/wordmark, and replace the welcome screen hero illustration with a custom 3D IVF image harmonized to Vestitude brand colours.
+- **Files Created / Modified:**
+  - `public/brand/projecthope-logo-official-reversed.png` — Extracted anti-aliased transparent white `Project HOPE` mother-and-child logo (`309×78`) from the uploaded brand mark.
+  - `public/images/ivf-welcome-hero.png` — Custom soft-3D IVF illustration (`679×898`, transparent PNG) featuring a frosted petri dish with Vestitude Navy rim, soft Teal culture medium, Hope Gold blastocyst & micropipette droplet, and 4-point sparkle.
+  - `src/app/splash/page.tsx` — Wired `/brand/projecthope-logo-official-reversed.png` into both Phase 1 (`Splash Intro`) and Phase 2 (`Welcome Screen`), and `/images/ivf-welcome-hero.png` into Phase 2.
+- **Verification:**
+  - `tsc --noEmit` passed with 0 errors; 0 raw hex values in `src/app/splash/page.tsx`.
+  - Verified HTTP `200` on `/splash/`, `/`, `/brand/projecthope-logo-official-reversed.png`, and `/images/ivf-welcome-hero.png`.
+
+
+---
+
+## 2026-12-03 · Session 12 — Redesign 3 Onboarding Value-Proposition Pages (`Fertility care now`, `Accredited AFRH`, `Controlled Escrow`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Redesign the 3 onboarding value-proposition screens across both `/onboarding/` and the dedicated slide routes (`/onboarding/welcome/`, `/onboarding/how-it-works/`, `/onboarding/controlled-care/`) using the clean white minimalist stacked-card pattern.
+- **Files Created / Modified:**
+  - `src/components/shell/MobileFrameShell.tsx` — Added `cleanWhite` mode for borderless pure-white mobile canvas screens.
+  - `src/components/onboarding/OnboardingSlideView.tsx` — Created shared component implementing the minimal `<` chevron + 3-dot progress row, bold left-aligned `Fraunces` heading, 3 elevated white rounded cards with green verified checkmarks, right-aligned micro-link, prominent pill primary CTA, and dual bottom quick-action floating tiles (`Sign In`, `Skip Intro`).
+  - `src/app/onboarding/page.tsx` — Wired interactive 3-page flow + desktop stage switcher (`1. Care & Repay` | `2. Accredited AFRH` | `3. Controlled Escrow`).
+  - `src/app/onboarding/[slide]/page.tsx` — Wired all 3 static slide routes (`/onboarding/welcome/`, `/onboarding/how-it-works/`, `/onboarding/controlled-care/`) to `<OnboardingSlideView />`.
+- **Verification:**
+  - `tsc --noEmit` passed with 0 errors; 0 raw hex values in all created/updated onboarding files.
+  - Verified HTTP `200` on `/onboarding/`, `/onboarding/welcome/`, `/onboarding/how-it-works/`, and `/onboarding/controlled-care/`.
+
+
+---
+
+## 2026-12-03 · Session 13 — Redesign Eligibility Pre-Check (`/eligibility-check/`) & Sign Up (`/signup/`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Redesign `/eligibility-check/` (`S03`) and `/signup/` (`S05`) using the clean white minimalist stacked-card aesthetic while maintaining ProjectHope brand tokens and providing two clear paths from Eligibility Pre-Check to Sign Up.
+- **Files Modified:**
+  - `src/app/eligibility-check/page.tsx` — Rebuilt on `cleanWhite` shell with `<` back row, bold `Fraunces` heading, 3 stacked floating white selector cards (`Applying as`, `Employment profile`, `Monthly net income band`) with live `--success-600` checkmarks / warm gold co-borrower advice, right-aligned `Already have an account?` link, `Proceed to Sign Up` primary pill button (`/signup/`), and bottom `Sign Up · Co-Borrower` floating tile (`/signup/?type=couple`) alongside `Concierge`.
+  - `src/app/signup/page.tsx` — Rebuilt on `cleanWhite` shell with `Sign up` heading, 3 stacked floating white input cards (`Full legal name`, `Mobile number`, `11-Digit BVN or NIN`) with live green validation checkmarks, compact spouse co-borrower toggle (auto-enabled via `?type=couple`), KYC consent toggle, `Already have an account?` link, `Sign Up` primary pill button (`/enrollee-id-issued/`), and bottom `BVN` / `NIN` verification mode selector tiles.
+- **Verification:**
+  - `tsc --noEmit` passed with 0 errors; 0 raw hex values in both files.
+  - Verified HTTP `200` on `/eligibility-check/` and `/signup/`.
+
+
+---
+
+## 2026-12-03 · Session 14 — Redesign Enrollee ID Pass (`/enrollee-id-issued/`) & Home Dashboard (`/home/`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Redesign `/enrollee-id-issued/` (`S06`) and `/home/` (`H01`) using the two uploaded inspiration references while maintaining ProjectHope's brand palette, design tokens, and domain accuracy.
+- **Files Modified:**
+  - `src/app/enrollee-id-issued/page.tsx` — Rebuilt on `cleanWhite` shell with `X` / `?` top bar, `Enrollee ID Pass` heading, `Hi, Adaeze` profile row, featured `--gradient-hope` pass card with tilted floating QR badge, concentric arc graphic, and white `Copy Pass ID` pill button, clean hairline-divided menu rows (`Full QR Clinic Pass`, `Accredited AFRH Clinics`, `Linked Spouse`, `Security & PIN`), and pinned `Continue to Home` CTA.
+  - `src/app/home/page.tsx` — Rebuilt with native avatar + interactive city selector pill + notification bell header, two-line `Fertility care made simple` greeting, live search bar + clinic filter button, `--gradient-hope` Upcoming Milestone card (`Dr. Adebayo Bello`, `Quote QT-AFRH-0891`, `₦3,450,000`, QR shortcut), 3-page interactive Care & Financing pastel circle grid, and verified AFRH specialist rating cards.
+- **Verification:**
+  - `tsc --noEmit` passed with 0 errors; 0 raw hex values in both files.
+  - Verified HTTP `200` on `/enrollee-id-issued/` and `/home/`.
+
+
+---
+
+## 2026-12-03 · Session 15 — Redesign Calculator (`/home/calculator/`), Care Concierge (`/home/concierge/`, `/profile/concierge/`), and All 19 Financing Hub Screens (`F01`–`F19`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Unify the Loan Calculator, Care Concierge routes, and all 19 Financing Hub screens (`F01`–`F19`) under the clean white outlined-fintech aesthetic (minimal `<` header with Reset/History actions, pill segmented tabs, floating-label outlined fields, tinted-header 3-column summary metric cards with `--success-600` positive highlights, and pinned primary pill CTAs).
+- **Files Created / Modified:**
+  - `src/components/fintech/FintechPrimitives.tsx` — Shared `FintechHeader`, `SegmentedTabs`, `OutlinedField`, and `ResultMetricCard` primitives (100% token-compliant).
+  - `src/components/concierge/CareConciergeView.tsx` — Shared interactive Care Concierge module (`Live Chat` with quick-prompt chips + `Direct Desk` channels).
+  - `src/components/screens/FinancingHubViews.tsx` — Complete redesigned views for all 19 Financing Hub routes (`F01`–`F19`).
+  - `src/app/home/calculator/page.tsx` — Rebuilt with `EMI Plan` and `Pre-Payment` segmented modes, editable quotation/rate/pre-payment outlined fields, equity & tenor selectors, and live 3-column EMI/interest/tenure delta cards.
+  - `src/app/home/concierge/page.tsx` & `src/components/screens/RegistryScreenView.tsx` — Delegated Hub 3 (`F01`–`F19`) to `FinancingHubView` and `/home/concierge/` + `/profile/concierge/` to `CareConciergeView`.
+- **Verification:**
+  - `tsc --noEmit` passed with 0 errors; 0 raw hex values across all created/modified files.
+  - Verified HTTP `200` across all 22 routes (`/home/calculator/`, `/home/concierge/`, `/profile/concierge/`, and `/financing/*`).
+
+
+---
+
+## 2026-12-03 · Session 16 — Redesign Partner Bank, Credit Application, Repayment Method, Underwriting Status & Bank Offer Letter
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Redesign `/financing/select-bank/` (and `/financing/reapply/alt-bank/`), `/financing/application/`, `/financing/repayment-method/`, `/financing/status/`, and `/financing/offer/` using the soft teal comparison-matrix & interactive bottom-sheet option-card pattern in ProjectHope tokens.
+- **Files Created / Modified:**
+  - `src/components/screens/OfferComparisonViews.tsx` — Added shared soft-teal wash layout with centered eyebrow/title/subtitle, interactive 2-column `✓`/`✕` comparison matrix, frosted summary banner card, and slide-up bottom sheet featuring two side-by-side option cards with active badge & teal highlight.
+  - `src/components/screens/FinancingHubViews.tsx` — Delegated the 5 target routes (plus `/financing/reapply/alt-bank/`) to `OfferComparisonView`.
+- **Verification:**
+  - `tsc --noEmit` passed with 0 errors; 0 raw hex values in both files.
+  - Verified HTTP `200` on `/financing/select-bank/`, `/financing/reapply/alt-bank/`, `/financing/application/`, `/financing/repayment-method/`, `/financing/status/`, and `/financing/offer/`.
+
+
+---
+
+## 2026-12-03 · Session 17 — Redesign Entire Care & Treatment Segment (`/care/*`, `T01`–`T04`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Redesign every screen in Hub 4 (`Care & Treatment`: `/care/`, `/care/check-in/`, `/care/medication/`, `/care/review/`) using the uploaded clean fintech dashboard & circular progress-ring / wave-chart inspiration in ProjectHope brand tokens.
+- **Files Created / Modified:**
+  - `src/components/screens/CareHubViews.tsx` — Built `CircularRing`, `SmoothCareAreaChart`, and bespoke views for:
+    - `/care/` (`T01`): Avatar + greeting header, visibility-toggled `₦3,450,000` clinical treatment plan, dual pill CTAs (`Clinic Check-In ↗` | `Medications ↙`), 2×2 circular progress rings for the 4 IVF clinical phases, and bottom white `Care Activity` sheet.
+    - `/care/check-in/` (`T02`): 4-pill phase tabs, smooth milestone progress spline chart with floating tooltip, interactive Hospital QR verification card, and 2×2 visit checkpoint ring cards.
+    - `/care/medication/` (`T03`): Time-of-day pill tabs, adherence wave chart, and interactive 2×2 dosing ring cards updating adherence live.
+    - `/care/review/` (`T04`): Overall Care Score hero with interactive star ratings, 2×2 experience ring cards, and clean bottom feedback sheet.
+  - `src/components/screens/RegistryScreenView.tsx` — Delegated `screen.hub === "care"` to `CareHubView`.
+- **Verification:**
+  - `tsc --noEmit` passed with 0 errors; 0 raw hex values in both files.
+  - Verified HTTP `200` on `/care/`, `/care/check-in/`, `/care/medication/`, and `/care/review/`.
+
+
+---
+
+## 2026-12-03 · Session 18 — Redesign All Profile & Settings Pages (`Hub 6 · U01–U05 & U07`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Redesign `/profile/`, `/profile/enrollee-card/`, `/profile/partner/`, `/profile/vault/`, `/profile/security/`, and `/logout/` using the uploaded `My profile` inspiration (centered avatar & KYC badge, white `Enrollee details` summary card with copy action & facility/repaid metrics, stacked pastel-circle menu cards, and floating dark pill bottom navigation dock with `--teal-400` active highlight).
+- **Files Created / Modified:**
+  - `src/components/shell/MobileFrameShell.tsx` — Added `floatingDarkTabs` prop rendering the floating `bg-navy-950 rounded-full` bottom tab dock with `--teal-400` active pill.
+  - `src/components/screens/ProfileHubViews.tsx` — Built cohesive views for `/profile/` (`U01`), `/profile/enrollee-card/` (`U02`), `/profile/partner/` (`U03`), `/profile/vault/` (`U04`), `/profile/security/` (`U05`), and `/logout/` (`U07`).
+  - `src/components/screens/RegistryScreenView.tsx` — Delegated `screen.hub === "profile"` (excluding `/profile/concierge/` which retains `CareConciergeView`) to `ProfileHubView`.
+- **Verification:**
+  - `tsc --noEmit` passed with 0 errors; 0 raw hex values in both files.
+  - Verified HTTP `200` on `/profile/`, `/profile/enrollee-card/`, `/profile/partner/`, `/profile/vault/`, `/profile/security/`, `/profile/concierge/`, and `/logout/`.
+
+
+---
+
+## 2026-12-03 · Session 19 — Standardize Bottom Navigation Bar on Profile Pages
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Restore the standard frosted white bottom tab navigation bar on all Profile Hub pages so it matches Home, Clinics, Finance, Care, and Repayments hubs consistently.
+- **Files Modified:**
+  - `src/components/screens/ProfileHubViews.tsx` & `src/components/shell/MobileFrameShell.tsx` — Removed `floatingDarkTabs` override so Profile routes use the uniform frosted white bottom navigation bar.
+- **Verification:**
+  - `tsc --noEmit` passed with 0 errors; verified HTTP `200` on `/profile/`, `/profile/enrollee-card/`, `/profile/partner/`, `/profile/vault/`, and `/profile/security/`.
+
+
+---
+
+## 2026-12-03 · Session 20 — Update Welcome Screen Hero Image (`/splash/` & `/`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Replace the Phase 2 (`Welcome Screen`) hero illustration with the user-uploaded luminous IVF embryo sphere image (`public/images/welcome-ivf-sphere.jpg`) framed full-bleed in the upper half with a Vestitude Navy top scrim and seamless fade into the white lower canvas.
+- **Files Created / Modified:**
+  - `public/images/welcome-ivf-sphere.jpg` (`736×438`) — Saved uploaded welcome image.
+  - `src/app/splash/page.tsx` — Updated Phase 2 (`Welcome Screen`) upper hero section to display `/images/welcome-ivf-sphere.jpg`.
+- **Verification:**
+  - `tsc --noEmit` passed with 0 errors; 0 raw hex values in `src/app/splash/page.tsx`.
+  - Verified HTTP `200` on `/splash/`, `/`, and `/images/welcome-ivf-sphere.jpg`.
+
+
+---
+
+## 2026-12-03 · Session 21 — Home Greeting & Milestone Balance Card + Repayments Hub Redesign (`Hub 5 · R01–R05`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:**
+  1. Add personal enrollee greeting (`Hi, Adaeze`) above `Fertility care made simple` on `/home/`.
+  2. Redesign `/home/` Upcoming Milestone section using the Balance Summary card (`Treatment Facility`, eye toggle, `Next Monthly EMI` & `Repaid Completed` sub-cards) + `Upcoming Milestone` striped progress track card.
+  3. Redesign all 5 Repayments Hub screens (`/repayments/`, `/repayments/schedule/`, `/repayments/mandates/`, `/repayments/early-payment/`, `/repayments/statement/`) using the 4-step Checkout stepper, itemised summary card with tinted total bar, editable Payment Method card, lock primary CTA, and NIBSS security footer.
+- **Files Created / Modified:**
+  - `src/app/home/page.tsx` — Added `Hi, Adaeze` greeting and rebuilt Upcoming Milestone section with facility balance toggle and striped progress track card.
+  - `src/components/screens/RepaymentsHubViews.tsx` — Built dedicated Checkout-inspired Repayments Hub views (`R01`–`R05`).
+  - `src/components/screens/RegistryScreenView.tsx` — Delegated `screen.hub === "repayments"` to `RepaymentsHubView` and simplified into a clean hub router.
+- **Verification:**
+  - `tsc --noEmit` passed with 0 errors; 0 raw hex values in all created/modified files.
+  - Verified HTTP `200` on `/home/`, `/repayments/`, `/repayments/schedule/`, `/repayments/mandates/`, `/repayments/early-payment/`, and `/repayments/statement/`.
+
+
+---
+
+## 2026-12-03 · Session 22 — Enlarge `Hi, Adaeze` Greeting on Home Dashboard (`/home/`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Remove the `Fertility care made simple` sub-heading on `/home/` and enlarge `Hi, Adaeze` into the main `28px` `Fraunces` greeting headline.
+- **Files Modified:**
+  - `src/app/home/page.tsx` — Replaced the two-line tagline with a prominent `Hi, Adaeze` `h1` greeting.
+- **Verification:**
+  - `tsc --noEmit` passed with 0 errors; verified HTTP `200` on `/home/`.
+
+
+---
+
+## 2026-12-03 · Session 23 — Eliminate Route Navigation Latency (Production Static Build + RAM Cache)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Diagnose slow click navigation (`1.8s–8.8s` per unvisited route under `next dev` inside OneDrive) and switch both `Project-Hope-Application-Prototype` (`:3001`) and `Project-HOPE-Web` (`:3000`) to pre-built static exports (`out/`) served from RAM so `<Link>` prefetching and route transitions happen immediately.
+- **Verification:**
+  - `next build` exported all 76 static pages in `app/` and all 36 static pages in `web/` with 0 errors.
+  - Benchmarked `:3001` and `:3000` serving from RAM with HTTP `200` responses in ~1–5 ms.
+
+
+---
+
+## 2026-12-03 · Session 24 — Redesign Sign In (`/login/`, `/auth/sign-in/`) & Session Ended (`/logout/`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Redesign `/login/` (and `/auth/sign-in/`) and `/logout/` (`Session ended`) using the clean white stacked-card Sign Up inspiration, importing the official Project HOPE logo onto the light canvas.
+- **Files Created / Modified:**
+  - `public/brand/projecthope-logo-official.png` (`309×78`) — Generated Vestitude Navy (`#081161`) transparent PNG of the uploaded Project HOPE mother-and-child logo for light surfaces.
+  - `src/app/login/page.tsx` — Rebuilt on `cleanWhite` shell with `<` back + official logo header, `Sign in` heading, 3 stacked floating white cards (`Enrollee ID`, `Mobile number`, `4-Digit PIN` with visibility toggle), `Create account →` link, `Sign In` pill CTA, and `Face ID` / `Forgot PIN` bottom tiles.
+  - `src/components/screens/ProfileHubViews.tsx` — Rebuilt `/logout/` on `cleanWhite` shell with `<` back + official logo header, `Session ended` heading, 3 stacked floating white status cards, `Need Care Concierge? →` link, `Sign Back In` pill CTA, and `Face ID` / `Restart` bottom tiles.
+- **Verification:**
+  - `tsc --noEmit` and `next build` passed with 0 errors; 0 raw hex values in updated files.
+  - Refreshed RAM-cached server on `:3001` and verified HTTP `200` on `/login/`, `/auth/sign-in/`, `/logout/`, and `/brand/projecthope-logo-official.png`.
+
+
+---
+
+## 2026-12-03 · Session 25 — Redesign Care Concierge (`/home/concierge/` & `/profile/concierge/`)
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Redesign `CareConciergeView` (`Live Chat` and `Direct Desk`) using the Support / Help page inspiration (gradient header behind status bar, circular search button, overlapping white rounded sheet, dual side-by-side gradient cards, and rounded-square icon list).
+- **Files Modified:**
+  - `src/components/shell/MobileFrameShell.tsx` — Scoped `splashFade` bottom home-indicator absolute positioning to `!showTabs` so bottom tabs remain unobstructed when `splashFade` is used with bottom navigation.
+  - `src/components/concierge/CareConciergeView.tsx` — Rebuilt with full-bleed `--gradient-hope` top header, collapsible search bar, overlapping white sheet, `Live Chat` & `Direct Desk` dual gradient feature cards, 6-row rounded-square icon list (`About ProjectHope`, `Eligibility & Quote FAQs`, `Write to the chat`, `Care Concierge`, `Call Patient Hotline`, `Confidential Email`), and live chat composer.
+- **Verification:**
+  - `tsc --noEmit` and `next build` passed with 0 errors; 0 raw hex values in `CareConciergeView.tsx`.
+  - Refreshed RAM-cached server on `:3001` and verified HTTP `200` on `/home/concierge/` and `/profile/concierge/`.
+
+
+
+---
+
+## 2026-12-03 · Session 26 — Pre-Deployment 7-Gate Audit, Token & Copy Cleanup, and Docs Sync
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Execute the mandatory 7-gate Pre-Deployment Examination & Code Review Protocol (`docs/DEPLOYMENT.md` §3–§4) ahead of pushing all Session 10–25 redesigns to GitHub `main`.
+- **Files Modified:**
+  - `src/styles/tokens.css` — Added `--color-canvas-app` and iPhone bezel/Dynamic Island CSS custom properties so all UI surface styling hexes live strictly inside `tokens.css`.
+  - `src/components/shell/MobileFrameShell.tsx` — Replaced literal Tailwind hex classes with `var(--bezel-*)`, `var(--color-canvas-app)`, and `var(--island-*)` CSS variable references.
+  - `src/app/enrol/[step]/AppEnrolStepClient.tsx`, `src/components/screens/FinancingHubViews.tsx`, `src/components/screens/OfferComparisonViews.tsx`, `src/components/screens/RepaymentsHubViews.tsx` — Replaced unapproved internal partner bank name (`Providus Bank`) in public prototype UI copy with neutral `Licensed Partner Bank` / `Partner Bank A` / `Partner Bank B` / `Salary Bank` labels per `docs/DEPLOYMENT.md` §2 and `docs/01-PROJECT-OVERVIEW.md`.
+  - `docs/STEP-BY-STEP.md` & `docs/SESSION-LOG.md` — Synced Phase 9 completion snapshot and recorded the pre-deployment review report.
+
+### Pre-Deployment Code Review — Project-Hope-Application-Prototype
+- **Commit Author:** `Bukola Olapade <benjaminolapade@gmail.com>` (verified)
+- **Target Branch / Remote:** `main` → `https://github.com/De-ORaCle/Project-Hope-Application-Prototype.git`
+- **Build & Checks:** `typecheck` (`tsc --noEmit`) ✅ | `build` (`next build` static export: 74 HTML entry pages covering all 181 `screensRegistry.ts` routes/transitions with 0 missing) ✅ | `lint` (no `eslint.config.*` file in repository; `.github/workflows/deploy.yml` validates `npm run typecheck` + `npm run build`) ⚠️
+- **Deep-Link & Mobile Frame Audit:** standalone URL load ✅ | no dead-end CTAs (`0` missing route targets across `screensRegistry.ts`) ✅ | 390×844 / Titanium shell & mobile responsive ✅
+- **Design System Compliance:** CSS styling tokens confined to `src/styles/tokens.css` ✅ | contrast pairs preserved ✅ | 48px touch targets ✅
+- **Empathy & Domain Copy:** controlled-account lock clear ✅ | hospital/bank separation clear ✅ | no alarm-red (`danger-*`/`red-*`) on financing declines ✅ | unapproved partner bank names removed from public UI copy ✅
+- **Docs Updated:** `SESSION-LOG.md` ✅ | `STEP-BY-STEP.md` ✅

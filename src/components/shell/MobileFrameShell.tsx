@@ -80,6 +80,8 @@ export interface MobileFrameShellProps {
   hideBottomTabs?: boolean;
   hideTopBar?: boolean;
   fullBleedDark?: boolean;
+  splashFade?: boolean;
+  cleanWhite?: boolean;
   customTitle?: string;
   stickyFooter?: React.ReactNode;
 }
@@ -90,6 +92,8 @@ export function MobileFrameShell({
   hideBottomTabs = false,
   hideTopBar = false,
   fullBleedDark = false,
+  splashFade = false,
+  cleanWhite = false,
   customTitle,
   stickyFooter,
 }: MobileFrameShellProps) {
@@ -244,7 +248,7 @@ export function MobileFrameShell({
         <div
           className={[
             "w-full sm:w-[375px] h-screen sm:h-[calc(100vh-24px)] sm:max-h-[790px]",
-            "sm:rounded-[50px] sm:p-[10px] sm:bg-gradient-to-b sm:from-[#2B325B] sm:via-[#121738] sm:to-[#1E244B]",
+            "sm:rounded-[50px] sm:p-[10px] sm:bg-gradient-to-b sm:from-[var(--bezel-top)] sm:via-[var(--bezel-mid)] sm:to-[var(--bezel-bottom)]",
             "sm:shadow-[0_25px_70px_-15px_rgba(0,0,0,0.75),0_0_0_1px_rgba(255,255,255,0.14)]",
             "flex flex-col overflow-hidden",
           ].join(" ")}
@@ -252,16 +256,20 @@ export function MobileFrameShell({
           <div
             className={[
               "w-full h-full sm:rounded-[40px] flex flex-col overflow-hidden relative",
-              fullBleedDark
+              splashFade || cleanWhite
+                ? "bg-neutral-0 text-neutral-900"
+                : fullBleedDark
                 ? "bg-[image:var(--gradient-hope)] text-neutral-0"
-                : "bg-[#F4F6FB] text-neutral-900",
+                : "bg-[var(--color-canvas-app)] text-neutral-900",
             ].join(" ")}
           >
             {/* iOS Status Bar + Dynamic Island (44px) */}
             <div
               className={[
                 "h-11 px-6 pt-1 flex items-center justify-between text-[12px] font-bold shrink-0 z-20",
-                fullBleedDark
+                splashFade
+                  ? "absolute top-0 left-0 right-0 bg-transparent text-neutral-0"
+                  : fullBleedDark
                   ? "bg-transparent text-neutral-0"
                   : "bg-neutral-0 text-navy-950",
               ].join(" ")}
@@ -269,17 +277,17 @@ export function MobileFrameShell({
               <span className="tabular-nums tracking-tight w-12">9:41</span>
               {/* Dynamic Island Cutout */}
               <div
-                className="w-[96px] h-[25px] rounded-full bg-[#070913] flex items-center justify-end px-2.5 shadow-inner"
+                className="w-[96px] h-[25px] rounded-full bg-[var(--island-bg)] flex items-center justify-end px-2.5 shadow-inner"
                 aria-hidden="true"
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-[#131B3A] ring-1 ring-teal-400/20" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--island-lens)] ring-1 ring-teal-400/20" />
               </div>
               <div className="flex items-center justify-end gap-1.5 w-12">
                 <Signal className="w-3.5 h-3.5" />
                 <Wifi className="w-3.5 h-3.5" />
                 <BatteryCharging
                   className={`w-4 h-4 ${
-                    fullBleedDark ? "text-teal-300" : "text-navy-900"
+                    splashFade || fullBleedDark ? "text-teal-300" : "text-navy-900"
                   }`}
                 />
               </div>
@@ -356,7 +364,11 @@ export function MobileFrameShell({
             <div
               className={[
                 "flex-1 overflow-y-auto no-scrollbar",
-                fullBleedDark
+                splashFade
+                  ? "p-0 flex flex-col relative"
+                  : cleanWhite
+                  ? "px-6 pt-1 pb-4 flex flex-col"
+                  : fullBleedDark
                   ? "px-5 py-3 flex flex-col"
                   : "px-4 py-3.5 space-y-3.5",
               ].join(" ")}
@@ -413,12 +425,18 @@ export function MobileFrameShell({
             <div
               className={[
                 "h-4 flex items-center justify-center shrink-0",
-                fullBleedDark ? "bg-transparent" : "bg-neutral-0",
+                splashFade && !showTabs
+                  ? "absolute bottom-0 left-0 right-0 bg-transparent pointer-events-none z-20"
+                  : fullBleedDark
+                  ? "bg-transparent"
+                  : "bg-neutral-0",
               ].join(" ")}
             >
               <span
                 className={`w-32 h-[4px] rounded-full ${
-                  fullBleedDark ? "bg-neutral-0/40" : "bg-neutral-900/20"
+                  fullBleedDark && !splashFade
+                    ? "bg-neutral-0/40"
+                    : "bg-neutral-900/20"
                 }`}
                 aria-hidden="true"
               />

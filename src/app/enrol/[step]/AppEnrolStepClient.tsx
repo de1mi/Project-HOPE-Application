@@ -271,7 +271,7 @@ export function AppEnrolStepClient({ step }: { step: string }) {
             />
             <Input
               label="Salary bank account"
-              defaultValue="Providus Bank"
+              defaultValue="Salary Bank •••• 4242"
             />
           </Card>
         )}

@@ -197,6 +197,14 @@
   --z-modal: 400;
   --z-toast: 500;
   --z-tooltip: 600;
+
+  /* ---- Shell & App Canvas ---- */
+  --color-canvas-app: #F4F6FB;
+  --bezel-top: #2B325B;
+  --bezel-mid: #121738;
+  --bezel-bottom: #1E244B;
+  --island-bg: #070913;
+  --island-lens: #131B3A;
 }
 
 @media (prefers-reduced-motion: reduce) {

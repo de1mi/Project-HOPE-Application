@@ -5,6 +5,7 @@ export type ButtonVariant =
   | "primary"
   | "accent"
   | "secondary"
+  | "soft"
   | "tertiary"
   | "destructive"
   | "on-dark-primary"
@@ -29,6 +30,8 @@ const variantClasses: Record<ButtonVariant, string> = {
     "bg-teal-400 text-navy-900 hover:bg-teal-300 active:bg-teal-500 shadow-xs font-semibold",
   secondary:
     "bg-transparent text-navy-900 border-[1.5px] border-navy-900 hover:bg-navy-50 active:bg-navy-100",
+  soft:
+    "bg-neutral-100 text-navy-900 hover:bg-navy-50 active:bg-navy-100",
   tertiary:
     "bg-transparent text-navy-900 hover:bg-navy-50 active:bg-navy-100",
   destructive:

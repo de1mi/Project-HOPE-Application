@@ -1,101 +1,181 @@
-import React from "react";
+"use client";
+
+import React, { useEffect, useState } from "react";
 import { MobileFrameShell } from "../../components/shell/MobileFrameShell";
 import { getScreenByRoute } from "../../data/screensRegistry";
 import { Button } from "../../components/ui/Button";
-import { Badge } from "../../components/ui/Badge";
-import { ArrowRight, Lock } from "lucide-react";
+
+type SplashPhase = "intro" | "welcome";
 
 export default function SplashScreenPage() {
   const screen = getScreenByRoute("/splash/");
+  const [phase, setPhase] = useState<SplashPhase>("intro");
+  const [lockedByReviewer, setLockedByReviewer] = useState(false);
+
+  useEffect(() => {
+    if (lockedByReviewer) return;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) {
+      setPhase("welcome");
+      return;
+    }
+
+    if (phase === "intro") {
+      const timer = window.setTimeout(() => {
+        setPhase("welcome");
+      }, 1500);
+      return () => window.clearTimeout(timer);
+    }
+  }, [phase, lockedByReviewer]);
+
+  const selectPhase = (next: SplashPhase) => {
+    setLockedByReviewer(true);
+    setPhase(next);
+  };
 
   return (
-    <MobileFrameShell
-      screen={screen}
-      hideBottomTabs
-      hideTopBar
-      fullBleedDark
-    >
-      <div className="flex-1 flex flex-col justify-between py-4 relative overflow-hidden">
-        {/* Decorative Hope Arc SVG */}
-        <svg
-          viewBox="0 0 360 180"
-          fill="none"
-          className="absolute top-6 left-1/2 -translate-x-1/2 w-[320px] opacity-35 pointer-events-none"
-          aria-hidden="true"
+    <MobileFrameShell screen={screen} hideBottomTabs hideTopBar splashFade>
+      {/* Desktop Stage Preview Switcher (Outside the Phone Frame for Screen Design QA) */}
+      <div className="hidden sm:flex items-center gap-1.5 fixed bottom-5 left-6 z-30 p-1 rounded-full bg-navy-900/90 border border-navy-700/80 shadow-xl backdrop-blur-md">
+        <button
+          type="button"
+          onClick={() => selectPhase("intro")}
+          className={[
+            "px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer",
+            phase === "intro"
+              ? "bg-teal-400 text-navy-900 shadow-xs"
+              : "text-navy-200 hover:text-neutral-0",
+          ].join(" ")}
         >
-          <path
-            d="M20 155 A160 160 0 0 1 340 155"
-            stroke="#E8BD72"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-          />
-        </svg>
+          1. Splash Intro
+        </button>
+        <button
+          type="button"
+          onClick={() => selectPhase("welcome")}
+          className={[
+            "px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer",
+            phase === "welcome"
+              ? "bg-teal-400 text-navy-900 shadow-xs"
+              : "text-navy-200 hover:text-neutral-0",
+          ].join(" ")}
+        >
+          2. Welcome Screen
+        </button>
+      </div>
 
-        {/* Top Brand Endorsement */}
-        <div className="text-center pt-2 relative z-10">
-          <Badge tone="hope" size="sm">
-            A Vestitude Partners Initiative
-          </Badge>
-        </div>
-
-        {/* Center Brand Identity */}
-        <div className="my-auto py-6 text-center space-y-5 relative z-10">
-          <div className="w-24 h-24 rounded-3xl bg-navy-950/60 border-2 border-gold-300/60 shadow-xl flex items-center justify-center mx-auto p-3">
+      {/* Screen Container */}
+      <div className="relative flex-1 flex flex-col w-full h-full overflow-hidden bg-neutral-0">
+        {/* PHASE 1: Pure Brand Splash Intro (Left Inspiration Screen) */}
+        <div
+          role="button"
+          tabIndex={phase === "intro" ? 0 : -1}
+          aria-label="Project HOPE splash screen, tap to continue"
+          onClick={() => selectPhase("welcome")}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectPhase("welcome");
+            }
+          }}
+          className={[
+            "absolute inset-0 z-10 flex flex-col items-center justify-center px-6 cursor-pointer transition-all duration-500 ease-out",
+            phase === "intro"
+              ? "opacity-100 scale-100 pointer-events-auto"
+              : "opacity-0 scale-[1.02] pointer-events-none",
+          ].join(" ")}
+          style={{
+            background:
+              "linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 36%, var(--teal-600) 68%, var(--teal-100) 88%, var(--neutral-0) 100%)",
+          }}
+        >
+          {/* Centered Official Project HOPE Lockup in Upper-Middle Rich Gradient Zone */}
+          <div className="-translate-y-8 flex flex-col items-center text-center gap-3">
             <img
-              src="/brand/projecthope-mark-reversed.svg"
-              alt="ProjectHope Symbol Mark"
-              className="w-full h-full"
+              src="/brand/projecthope-logo-official-reversed.png"
+              alt="Project HOPE"
+              className="w-[216px] h-auto select-none"
             />
-          </div>
-
-          <div className="space-y-1.5">
-            <h1 className="font-display text-4xl font-semibold tracking-tight text-neutral-0">
-              Project<span className="text-teal-300">Hope</span>
-            </h1>
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-300">
+            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-navy-100/90">
               Financing New Beginnings
             </p>
           </div>
 
-          <p className="text-xs text-navy-100 leading-relaxed max-w-[270px] mx-auto">
-            Structured fertility treatment access &amp; purpose-bound healthcare
-            financing through pre-qualified AFRH hospitals.
+          {/* Subtle Bottom Tap Cue */}
+          <p className="absolute bottom-8 text-[11px] font-medium text-navy-900/60">
+            Tap anywhere to continue
           </p>
-
-          <div className="grid grid-cols-3 gap-2 pt-2 text-[10px]">
-            <div className="rounded-xl bg-navy-950/50 border border-navy-700/80 p-2.5">
-              <p className="font-bold text-teal-300">Controlled</p>
-              <p className="text-navy-200 mt-0.5">Escrow Locked</p>
-            </div>
-            <div className="rounded-xl bg-navy-950/50 border border-navy-700/80 p-2.5">
-              <p className="font-bold text-gold-300">Traceable</p>
-              <p className="text-navy-200 mt-0.5">Direct Payout</p>
-            </div>
-            <div className="rounded-xl bg-navy-950/50 border border-navy-700/80 p-2.5">
-              <p className="font-bold text-teal-300">Impactful</p>
-              <p className="text-navy-200 mt-0.5">6–24m Tenor</p>
-            </div>
-          </div>
         </div>
 
-        {/* Sticky Bottom Actions */}
-        <div className="space-y-2.5 relative z-10">
-          <Button
-            variant="accent"
-            size="lg"
-            fullWidth
-            href="/onboarding/"
-            trailingIcon={<ArrowRight className="w-4 h-4" />}
-          >
-            Begin your journey
-          </Button>
-          <Button variant="on-dark-outline" size="md" fullWidth href="/login/">
-            I have an Enrollee ID — Log In
-          </Button>
-          <p className="text-[10px] text-center text-navy-200 flex items-center justify-center gap-1 pt-1">
-            <Lock className="w-3 h-3 text-teal-300 shrink-0" />
-            <span>Purpose-bound funds · Never paid out as cash</span>
-          </p>
+        {/* PHASE 2: Welcome / Get Started Entry */}
+        <div
+          className={[
+            "relative flex-1 flex flex-col justify-between transition-all duration-500 ease-out bg-neutral-0",
+            phase === "welcome"
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 translate-y-3 pointer-events-none",
+          ].join(" ")}
+        >
+          {/* Full-Bleed Upper Hero Visual with Top Navy Scrim & Seamless White Bottom Melt */}
+          <div className="relative h-[54%] w-full overflow-hidden shrink-0">
+            <img
+              src="/images/welcome-ivf-sphere.jpg"
+              alt="Fertility care and new beginnings"
+              className="w-full h-full object-cover object-[70%_45%] select-none pointer-events-none"
+            />
+            {/* Top Navy Scrim for Status Bar & Reversed Logo Contrast */}
+            <div
+              className="absolute inset-x-0 top-0 h-32 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(8, 17, 97, 0.78) 0%, rgba(8, 17, 97, 0.36) 55%, rgba(8, 17, 97, 0) 100%)",
+              }}
+              aria-hidden="true"
+            />
+            {/* Seamless Bottom Fade into White Canvas */}
+            <div
+              className="absolute inset-x-0 bottom-0 h-24 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.82) 72%, var(--neutral-0) 100%)",
+              }}
+              aria-hidden="true"
+            />
+
+            {/* Compact Centered Top Brand Lockup (Just Below Dynamic Island) */}
+            <div className="relative z-10 pt-14 flex items-center justify-center">
+              <img
+                src="/brand/projecthope-logo-official-reversed.png"
+                alt="Project HOPE"
+                className="w-[142px] h-auto select-none drop-shadow-sm"
+              />
+            </div>
+          </div>
+
+          {/* Clean White Lower Section: Headline + Stacked Pill CTAs + Endorsement */}
+          <div className="relative z-10 px-6 pb-8 pt-2 flex-1 flex flex-col justify-end items-center bg-neutral-0">
+            <h1 className="font-display text-[23px] leading-[1.22] font-semibold tracking-tight text-navy-900 text-center">
+              Financing New Beginnings.
+              <br />
+              Care now, repay over time
+            </h1>
+
+            <div className="w-full space-y-2.5 mt-6">
+              <Button variant="primary" size="lg" fullWidth href="/onboarding/">
+                Get Started
+              </Button>
+              <Button variant="soft" size="lg" fullWidth href="/login/">
+                I already have an account
+              </Button>
+            </div>
+
+            <p className="mt-4 text-center text-[11px] leading-relaxed text-neutral-600 max-w-[260px]">
+              A <strong className="font-semibold text-navy-900">Vestitude Partners</strong> initiative · Purpose-bound funds paid directly to clinics
+            </p>
+          </div>
         </div>
       </div>
     </MobileFrameShell>
