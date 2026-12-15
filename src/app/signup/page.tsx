@@ -1,10 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { MobileFrameShell } from "../../components/shell/MobileFrameShell";
 import { getScreenByRoute } from "../../data/screensRegistry";
 import { Button } from "../../components/ui/Button";
+import { ProjectBySealIcon } from "../../components/brand/VestitudeTrustMarks";
+import { useLinkedPartners } from "../../context/LinkedPartnersContext";
 import {
   ArrowRight,
   Check,
@@ -16,20 +18,12 @@ import {
 
 export default function SignUpPage() {
   const screen = getScreenByRoute("/signup/");
+  const { partners, loginAsPrincipal } = useLinkedPartners();
   const [fullName, setFullName] = useState("Adaeze Okafor");
   const [phone, setPhone] = useState("+234 803 412 8890");
   const [kycMode, setKycMode] = useState<"BVN" | "NIN">("BVN");
   const [kycNumber, setKycNumber] = useState("22481904412");
-  const [includeSpouse, setIncludeSpouse] = useState(false);
   const [consentChecked, setConsentChecked] = useState(true);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("type") === "couple") {
-      setIncludeSpouse(true);
-    }
-  }, []);
 
   const nameValid = fullName.trim().length >= 3;
   const phoneValid = phone.replace(/\D/g, "").length >= 10;
@@ -48,8 +42,9 @@ export default function SignUpPage() {
             >
               <ChevronLeft className="w-5 h-5" />
             </Link>
-            <span className="text-[11px] font-semibold text-navy-800 bg-navy-50 px-3 py-1 rounded-full">
-              Vestitude KYC
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-navy-800 bg-navy-50 pl-1.5 pr-3 py-1 rounded-full">
+              <ProjectBySealIcon className="w-[20px] h-[20px] text-navy-800" />
+              <span>Vestitude KYC</span>
             </span>
           </div>
 
@@ -135,21 +130,18 @@ export default function SignUpPage() {
             </label>
           </div>
 
-          {/* Compact Spouse Toggle & Consent */}
+          {/* Link Partners Entry & KYC Consent */}
           <div className="mt-3.5 flex items-center justify-between gap-2 px-0.5">
-            <button
-              type="button"
-              onClick={() => setIncludeSpouse((v) => !v)}
-              className={[
-                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer",
-                includeSpouse
-                  ? "bg-teal-50 text-navy-900 ring-1 ring-teal-500"
-                  : "bg-neutral-50 text-neutral-600 hover:bg-neutral-100",
-              ].join(" ")}
+            <Link
+              href="/signup/link-partners/"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-teal-50 text-navy-900 ring-1 ring-teal-500/80 hover:bg-teal-100/80 transition-all"
             >
               <Users className="w-3.5 h-3.5 text-teal-700" />
-              <span>{includeSpouse ? "Spouse: Tunde Okafor" : "+ Link spouse"}</span>
-            </button>
+              <span>Link Partners</span>
+              <span className="px-1.5 py-0.2 rounded-full bg-navy-900 text-neutral-0 text-[9.5px] font-bold">
+                {partners.length}
+              </span>
+            </Link>
 
             <label className="inline-flex items-center gap-1.5 text-[11px] text-neutral-600 cursor-pointer select-none">
               <input
@@ -180,6 +172,7 @@ export default function SignUpPage() {
               size="lg"
               fullWidth
               href="/enrollee-id-issued/"
+              onClick={() => loginAsPrincipal()}
               disabled={!consentChecked}
               className="bg-navy-800 hover:bg-navy-900 shadow-[0_10px_24px_-6px_rgba(8,17,97,0.38)]"
             >

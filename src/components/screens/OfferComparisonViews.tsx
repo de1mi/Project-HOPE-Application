@@ -8,6 +8,10 @@ import { SAMPLE_IVF_QUOTATION } from "../../content/siteData";
 import { calculateMonthlyEMI, formatNaira } from "../../lib/format";
 import { Button } from "../ui/Button";
 import {
+  VestitudeGovernanceSeal,
+  VestitudeLockup,
+} from "../brand/VestitudeTrustMarks";
+import {
   Building2,
   Check,
   ChevronLeft,
@@ -469,13 +473,18 @@ export function OfferComparisonView({ screen }: { screen: AppScreenRoute }) {
         }
       : configs[route] ?? configs["/financing/offer/"];
 
+  const isOfferLetter = route === "/financing/offer/";
+  const isBankSelection =
+    route === "/financing/select-bank/" ||
+    route === "/financing/reapply/alt-bank/";
+
   const handleConfirmSheet = () => {
     setSheetOpen(false);
   };
 
   return (
     <MobileFrameShell screen={screen} hideTopBar cleanWhite>
-      <div className="relative flex-1 flex flex-col justify-between overflow-hidden -mx-6 -mt-1 -mb-4 px-5 pt-2 pb-4 bg-[linear-gradient(180deg,var(--teal-50)_0%,var(--neutral-0)_38%,var(--teal-100)_76%,var(--teal-300)_100%)]">
+      <div className="relative flex-1 flex flex-col justify-between overflow-y-auto no-scrollbar -mx-6 -mt-1 -mb-4 px-5 pt-2 pb-4 bg-[linear-gradient(180deg,var(--teal-50)_0%,var(--neutral-0)_38%,var(--teal-100)_76%,var(--teal-300)_100%)]">
         {/* Top Back Button */}
         <div>
           <div className="flex items-center justify-between -ml-2 mb-1">
@@ -491,12 +500,19 @@ export function OfferComparisonView({ screen }: { screen: AppScreenRoute }) {
             </span>
           </div>
 
+          {/* Partner Bank Offer Letter Certificate Lockup */}
+          {isOfferLetter && (
+            <div className="flex justify-center mb-2">
+              <VestitudeLockup variant="certificate" tone="light" />
+            </div>
+          )}
+
           {/* Centered Eyebrow + Title + Subtitle */}
-          <div className="text-center space-y-1 px-2 mb-4">
+          <div className="text-center space-y-1 px-2 mb-3">
             <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-navy-800">
               {activeConfig.eyebrow}
             </p>
-            <h1 className="font-display text-[23px] leading-tight font-semibold text-navy-900">
+            <h1 className="font-display text-[22px] leading-tight font-semibold text-navy-900">
               {activeConfig.title}
             </h1>
             <p className="text-[11px] text-neutral-700 leading-snug max-w-[260px] mx-auto">
@@ -594,6 +610,10 @@ export function OfferComparisonView({ screen }: { screen: AppScreenRoute }) {
               </div>
             ))}
           </div>
+
+          {isBankSelection && (
+            <VestitudeGovernanceSeal context="bank" compact className="mt-2.5" />
+          )}
         </div>
 
         {/* Bottom Frosted Summary Card + Action CTAs */}

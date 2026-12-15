@@ -111,6 +111,17 @@ html {
   box-shadow: var(--shadow-focus);
 }
 
+/* View-only protection for Linked Partners (Womb Watchers, Spouses, Well Wishers):
+   allows browsing/scrolling links while preventing edits to inputs, selects, and action buttons */
+.view-only-surface input,
+.view-only-surface select,
+.view-only-surface textarea,
+.view-only-surface button:not([data-view-only-allow="true"]) {
+  pointer-events: none;
+  opacity: 0.62;
+  cursor: not-allowed;
+}
+
 
 /* Clean, ultra-slim scrollbars for prototype phone viewport & drawer */
 .thin-scrollbar {

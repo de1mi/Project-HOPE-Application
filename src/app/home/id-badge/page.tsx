@@ -4,6 +4,7 @@ import { getScreenByRoute } from "../../../data/screensRegistry";
 import { Button } from "../../../components/ui/Button";
 import { Badge } from "../../../components/ui/Badge";
 import { Card } from "../../../components/ui/Card";
+import { VestitudeLockup } from "../../../components/brand/VestitudeTrustMarks";
 import { ArrowRight, CheckCircle2, QrCode, ShieldCheck } from "lucide-react";
 
 export default function HomeIdBadgePage() {
@@ -20,6 +21,10 @@ export default function HomeIdBadgePage() {
             <Badge tone="success" size="sm" icon={<CheckCircle2 className="w-3 h-3" />}>
               Active
             </Badge>
+          </div>
+
+          <div className="flex justify-center">
+            <VestitudeLockup variant="compact" tone="dark" />
           </div>
 
           <div className="bg-neutral-0 text-navy-900 rounded-2xl p-5 flex flex-col items-center text-center space-y-2">

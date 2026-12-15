@@ -8,6 +8,9 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   basePath: isPages ? "/Project-Hope-Application-Prototype" : "",
   assetPrefix: isPages ? "/Project-Hope-Application-Prototype/" : "",
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
 };
 
 export default nextConfig;

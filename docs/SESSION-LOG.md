@@ -436,3 +436,30 @@
   - `src/components/shell/MobileFrameShell.tsx` — Added `stageBottomLeft` slot rendered outside the scaled phone wrapper at `fixed bottom-5 left-6 z-30` with proportional `hudScale` (`origin-bottom-left`).
   - `src/app/onboarding/page.tsx` & `src/app/splash/page.tsx` — Passed stage quick-switcher pills via `stageBottomLeft`.
 - **Verification:** `npm run typecheck` (`tsc --noEmit`) and `npm run build` (76/76 static pages exported) passed with 0 errors.
+
+
+
+---
+
+## 2026-12-15 · Session 29 — Splash Gradient & Circular "PROJECT BY" Seal, Sign Up Badge, Enrollee Pass Cleanup, Link Partners (Womb Watchers) Flow & View-Only Access Control
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Refine Splash & Welcome screen branding with a full Blue-to-Teal gradient and custom circular `PROJECT BY` Vestitude seal, attach the small blue seal inline with `Vestitude KYC` on `/signup/`, remove the `Project HOPE | by Vestitude` lockup from `/enrollee-id-issued/`, speed up local development with Turbopack + `optimizePackageImports`, and build the full **Link Partners (Womb Watchers / Spouse / Well Wisher)** sign-up, view-only session mode, and principal access-control workflow.
+- **Files Created / Modified:**
+  - `src/components/brand/VestitudeTrustMarks.tsx` — Added reusable `ProjectBySealIcon` (double-ring circular `PROJECT BY` SVG seal with 10-lobe scalloped rosette and knockout checkmark) and `VestitudeProjectByBadge` (`tone="dark"` white for splash gradient, `tone="light"` brand blue for white surfaces).
+  - `src/app/splash/page.tsx` — Replaced bottom white fade with full Blue-to-Teal gradient (`--navy-900` → `--navy-800` → `--teal-600` → `--teal-400`), added centered white `VestitudeProjectByBadge` beneath `FINANCING NEW BEGINNINGS` on Splash Intro, removed top `"by Vestitude"` pill on Welcome Screen, and placed blue `VestitudeProjectByBadge` above `"Financing New Beginnings."` on Welcome Screen.
+  - `src/app/signup/page.tsx` — Attached small blue `ProjectBySealIcon` inline to the left of `Vestitude KYC` and replaced `+ Link spouse` with a `Link Partners` entry linking to `/signup/link-partners/`.
+  - `src/app/enrollee-id-issued/page.tsx` — Removed `VestitudeLockup` (`Project HOPE | by Vestitude`) from the Enrollee ID Pass card.
+  - `src/context/LinkedPartnersContext.tsx` & `src/app/layout.tsx` — Added `LinkedPartnersProvider` managing linked partners (`Womb Watcher`, `Spouse`, `Well Wisher`), granular view-only permissions, active/paused status, removal, and active viewer session (`principal` vs `linked_partner`).
+  - `src/app/signup/link-partners/page.tsx` & `src/data/screensRegistry.ts` — Created dedicated `S05B` `/signup/link-partners/` screen mirroring `/signup/` with Name, Phone, Role dropdown (`Womb Watcher`, `Spouse`, `Well Wisher`), and view-only notice.
+  - `src/app/login/page.tsx`, `src/components/shell/MobileFrameShell.tsx`, `src/styles/globals.css` — Added `Principal Account / Link Partners` login switcher and global View-Only banner + `.view-only-surface` edit protection when signed in as a linked partner.
+  - `src/app/profile/partner/page.tsx` — Built Principal Access Control screen to edit each linked partner's role and visibility permissions, pause/resume access, preview view-only mode, or remove any individual.
+  - `package.json` & `next.config.ts` — Enabled `--turbopack` for `npm run dev` and `experimental.optimizePackageImports: ["lucide-react"]`.
+
+### Pre-Deployment Code Review — Project-Hope-Application-Prototype
+- **Commit Author:** `Bukola Olapade <benjaminolapade@gmail.com>` (verified)
+- **Target Branch / Remote:** `main` → `origin`
+- **Build & Checks:** `typecheck` (`tsc --noEmit`) ✅ | `build` (`next build` static export: 77/77 static pages including `/signup/link-partners/` and `/profile/partner/`) ✅
+- **Deep-Link & Mobile Frame Audit:** standalone URL load ✅ | no dead-end CTAs ✅ | canonical mobile frame shell & responsive viewport ✅
+- **Design System Compliance:** CSS custom properties & Tailwind tokens only ✅ | contrast pairs verified ✅ | accessible form labels & touch targets ✅
+- **Empathy & Domain Copy:** view-only governance & principal control clear ✅ | purpose-bound controlled-account rules preserved ✅
+- **Docs Updated:** `SESSION-LOG.md` ✅ | `STEP-BY-STEP.md` ✅

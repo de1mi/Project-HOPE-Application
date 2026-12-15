@@ -140,8 +140,8 @@ export default function EnrolleeIdIssuedPage() {
           </div>
 
           {/* Left Pass Details & White Pill Action */}
-          <div className="relative z-10 max-w-[190px] space-y-1.5">
-            <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-teal-300">
+          <div className="relative z-10 max-w-[205px] space-y-1.5">
+            <span className="block text-[10px] font-bold uppercase tracking-widest text-teal-300">
               Unique Enrollee ID
             </span>
             <p className="text-[19px] font-mono font-extrabold tracking-tight text-neutral-0 tabular-nums">

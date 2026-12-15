@@ -8,6 +8,10 @@ import { SAMPLE_IVF_QUOTATION } from "../../content/siteData";
 import { calculateMonthlyEMI, formatNaira } from "../../lib/format";
 import { Button } from "../ui/Button";
 import {
+  VestitudeGovernanceSeal,
+  VestitudeLockup,
+} from "../brand/VestitudeTrustMarks";
+import {
   FintechHeader,
   OutlinedField,
   ResultMetricCard,
@@ -441,6 +445,10 @@ function FinancingStandardView({ screen }: { screen: AppScreenRoute }) {
         {/* F10: E-Sign */}
         {route === "/financing/e-sign/" && (
           <>
+            <div className="flex justify-center">
+              <VestitudeLockup variant="certificate" tone="light" />
+            </div>
+
             <SegmentedTabs
               options={[
                 { id: "primary", label: "Offer Terms" },
@@ -504,6 +512,10 @@ function FinancingStandardView({ screen }: { screen: AppScreenRoute }) {
           route === "/financing/authorize-release/" ||
           route === "/financing/remittance-advice/") && (
           <>
+            <div className="flex justify-center">
+              <VestitudeLockup variant="certificate" tone="light" />
+            </div>
+
             <SegmentedTabs
               options={[
                 { id: "primary", label: "Escrow Ledger" },
@@ -564,6 +576,14 @@ function FinancingStandardView({ screen }: { screen: AppScreenRoute }) {
                   { value: "₦0", label: "Patient Cash", tone: "accent" },
                 ],
               ]}
+            />
+
+            <VestitudeGovernanceSeal
+              context={
+                route === "/financing/remittance-advice/"
+                  ? "disbursement"
+                  : "escrow"
+              }
             />
           </>
         )}

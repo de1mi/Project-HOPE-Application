@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { MobileFrameShell } from "../../components/shell/MobileFrameShell";
 import { getScreenByRoute } from "../../data/screensRegistry";
 import { Button } from "../../components/ui/Button";
+import { VestitudeProjectByBadge } from "../../components/brand/VestitudeTrustMarks";
 
 type SplashPhase = "intro" | "welcome";
 
@@ -96,11 +97,11 @@ export default function SplashScreenPage() {
           ].join(" ")}
           style={{
             background:
-              "linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 36%, var(--teal-600) 68%, var(--teal-100) 88%, var(--neutral-0) 100%)",
+              "linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 38%, var(--teal-600) 76%, var(--teal-400) 100%)",
           }}
         >
-          {/* Centered Official Project HOPE Lockup in Upper-Middle Rich Gradient Zone */}
-          <div className="-translate-y-8 flex flex-col items-center text-center gap-3">
+          {/* Centered Official Project HOPE Lockup */}
+          <div className="-translate-y-4 flex flex-col items-center text-center gap-3">
             <img
               src="/brand/projecthope-logo-official-reversed.png"
               alt="Project HOPE"
@@ -109,10 +110,11 @@ export default function SplashScreenPage() {
             <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-navy-100/90">
               Financing New Beginnings
             </p>
+            <VestitudeProjectByBadge className="mt-4" />
           </div>
 
           {/* Subtle Bottom Tap Cue */}
-          <p className="absolute bottom-8 text-[11px] font-medium text-navy-900/60">
+          <p className="absolute bottom-8 text-[11px] font-medium text-neutral-0/85">
             Tap anywhere to continue
           </p>
         </div>
@@ -152,18 +154,19 @@ export default function SplashScreenPage() {
               aria-hidden="true"
             />
 
-            {/* Compact Centered Top Brand Lockup (Just Below Dynamic Island) */}
-            <div className="relative z-10 pt-14 flex items-center justify-center">
+            {/* Compact Centered Top Project HOPE Logo */}
+            <div className="absolute inset-x-0 top-0 z-10 pt-14 flex flex-col items-center justify-center">
               <img
                 src="/brand/projecthope-logo-official-reversed.png"
                 alt="Project HOPE"
-                className="w-[142px] h-auto select-none drop-shadow-sm"
+                className="w-[138px] h-auto select-none drop-shadow-sm"
               />
             </div>
           </div>
 
-          {/* Clean White Lower Section: Headline + Stacked Pill CTAs + Endorsement */}
+          {/* Clean White Lower Section: Vestitude Seal + Headline + Stacked Pill CTAs + Endorsement */}
           <div className="relative z-10 px-6 pb-8 pt-2 flex-1 flex flex-col justify-end items-center bg-neutral-0">
+            <VestitudeProjectByBadge tone="light" className="mb-3.5" />
             <h1 className="font-display text-[23px] leading-[1.22] font-semibold tracking-tight text-navy-900 text-center">
               Financing New Beginnings.
               <br />

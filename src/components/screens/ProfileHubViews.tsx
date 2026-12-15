@@ -7,6 +7,7 @@ import { AppScreenRoute } from "../../data/screensRegistry";
 import { SAMPLE_IVF_QUOTATION } from "../../content/siteData";
 import { formatNaira } from "../../lib/format";
 import { Button } from "../ui/Button";
+import { VestitudeLockup } from "../brand/VestitudeTrustMarks";
 import {
   ArrowRight,
   Award,
@@ -278,6 +279,9 @@ export function ProfileHubView({ screen }: { screen: AppScreenRoute }) {
             <p className="inline-flex items-center gap-1 text-[11px] font-bold text-teal-700">
               <Award className="w-3.5 h-3.5" /> Active AFRH Clinical Pass
             </p>
+            <div>
+              <VestitudeLockup variant="compact" tone="light" />
+            </div>
           </div>
 
           <div className="rounded-2xl bg-neutral-0 border border-neutral-200/70 shadow-[0_6px_22px_rgba(8,17,97,0.05)] p-4 space-y-3">
