@@ -4,6 +4,7 @@ export type HubId =
   | "clinics"
   | "financing"
   | "care"
+  | "circle"
   | "repayments"
   | "profile";
 
@@ -723,6 +724,24 @@ export const APP_SCREENS_REGISTRY: AppScreenRoute[] = [
     primaryCtaLabel: "Go to Repayments Hub",
     primaryCtaRoute: "/repayments/",
     description: "Share private quality feedback on hospital care delivery and Vestitude concierge support.",
+  },
+
+  // CELEBRATORY WING: HOPE Circle (/circle/)
+  {
+    screenId: "HC01",
+    route: "/circle/",
+    title: "HOPE Circle",
+    subtitle: "Celebrate, Share & Support",
+    hub: "circle",
+    programmeStage: 4,
+    visualStyle: "standard",
+    figmaNodes: [{ id: "Hub_Circle", number: 92, heading: "HOPE Circle", copy: "Celebratory Wing: Announce Studio, Womb Watchers, Care Partners & Baby Shower Planner" }],
+    prevRoute: "/home/",
+    primaryCtaLabel: "Open Announce Pregnancy Studio",
+    primaryCtaRoute: "/circle/",
+    secondaryCtaLabel: "Manage Womb Watchers",
+    secondaryCtaRoute: "/profile/partner/",
+    description: "Dedicated celebratory and community wing: Announce Pregnancy Studio, Private Womb Watchers feed, Vetted Care Partners Directory, Peer Support Circles, and Baby Shower Planner.",
   },
 
   // HUB 5: Repayments Hub (Figma Nodes 64..76)

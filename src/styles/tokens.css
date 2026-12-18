@@ -205,6 +205,57 @@
   --bezel-bottom: #1E244B;
   --island-bg: #070913;
   --island-lens: #131B3A;
+
+  /* ---- Dynamic Role-Based Accent Tokens (Default: Primary Enrollee Blush Pink) ---- */
+  --accent-primary: #D95D78;
+  --accent-strong: #B8425D;
+  --accent-soft: #FDF1F4;
+  --accent-border: #F4C8D2;
+  --accent-text: #9E2E47;
+  --accent-on-primary: #FFFFFF;
+
+  /* Explicit Celebratory Theme Swatches (for HOPE Circle Studio & Planner) */
+  --accent-pink: #D95D78;
+  --accent-pink-soft: #FDF1F4;
+  --accent-pink-border: #F4C8D2;
+  --accent-pink-text: #9E2E47;
+
+  --accent-blue: #1D63B8;
+  --accent-blue-soft: #EEF5FD;
+  --accent-blue-border: #BDD6F5;
+  --accent-blue-text: #154A8A;
+
+  --accent-teal: #0E6B74;
+  --accent-teal-soft: #EDF8F8;
+  --accent-teal-border: #B5E0E3;
+  --accent-teal-text: #0A5057;
+}
+
+[data-theme-accent="pink"] {
+  --accent-primary: #D95D78;
+  --accent-strong: #B8425D;
+  --accent-soft: #FDF1F4;
+  --accent-border: #F4C8D2;
+  --accent-text: #9E2E47;
+  --accent-on-primary: #FFFFFF;
+}
+
+[data-theme-accent="blue"] {
+  --accent-primary: #1D63B8;
+  --accent-strong: #154E96;
+  --accent-soft: #EEF5FD;
+  --accent-border: #BDD6F5;
+  --accent-text: #154A8A;
+  --accent-on-primary: #FFFFFF;
+}
+
+[data-theme-accent="teal"] {
+  --accent-primary: #0E6B74;
+  --accent-strong: #095259;
+  --accent-soft: #EDF8F8;
+  --accent-border: #B5E0E3;
+  --accent-text: #0A5057;
+  --accent-on-primary: #FFFFFF;
 }
 
 @media (prefers-reduced-motion: reduce) {

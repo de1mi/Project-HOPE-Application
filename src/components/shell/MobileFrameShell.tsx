@@ -22,6 +22,7 @@ import {
   Landmark,
   QrCode,
   Signal,
+  Sparkles,
   User,
   Wifi,
   X,
@@ -33,6 +34,7 @@ const ROOT_HUB_ROUTES = new Set([
   "/clinics/",
   "/financing/",
   "/care/",
+  "/circle/",
   "/repayments/",
   "/profile/",
 ]);
@@ -43,36 +45,42 @@ const BOTTOM_TABS: {
   route: string;
   icon: React.ReactNode;
 }[] = [
-  { id: "home", label: "Home", route: "/home/", icon: <Home className="w-5 h-5" /> },
+  { id: "home", label: "Home", route: "/home/", icon: <Home className="w-4 h-4" /> },
   {
     id: "clinics",
     label: "Clinics",
     route: "/clinics/",
-    icon: <Building2 className="w-5 h-5" />,
+    icon: <Building2 className="w-4 h-4" />,
   },
   {
     id: "financing",
     label: "Finance",
     route: "/financing/",
-    icon: <Landmark className="w-5 h-5" />,
+    icon: <Landmark className="w-4 h-4" />,
   },
   {
     id: "care",
     label: "Care",
     route: "/care/",
-    icon: <HeartPulse className="w-5 h-5" />,
+    icon: <HeartPulse className="w-4 h-4" />,
+  },
+  {
+    id: "circle",
+    label: "Circle",
+    route: "/circle/",
+    icon: <Sparkles className="w-4 h-4" />,
   },
   {
     id: "repayments",
     label: "Repay",
     route: "/repayments/",
-    icon: <CreditCard className="w-5 h-5" />,
+    icon: <CreditCard className="w-4 h-4" />,
   },
   {
     id: "profile",
     label: "Profile",
     route: "/profile/",
-    icon: <User className="w-5 h-5" />,
+    icon: <User className="w-4 h-4" />,
   },
 ];
 
@@ -506,7 +514,7 @@ export function MobileFrameShell({
             {showTabs && (
               <nav
                 aria-label="App navigation tabs"
-                className="h-[58px] bg-neutral-0/95 backdrop-blur-md border-t border-neutral-200/80 grid grid-cols-6 items-center px-1.5 shrink-0"
+                className="h-[58px] bg-neutral-0/95 backdrop-blur-md border-t border-neutral-200/80 grid grid-cols-7 items-center px-1 shrink-0"
               >
                 {BOTTOM_TABS.map((tab) => {
                   const isActive = resolvedScreen.hub === tab.id;
@@ -517,21 +525,30 @@ export function MobileFrameShell({
                       className={[
                         "flex flex-col items-center justify-center py-1 rounded-xl transition-all",
                         isActive
-                          ? "text-navy-900 font-extrabold"
+                          ? "font-extrabold"
                           : "text-neutral-500 hover:text-navy-900 font-medium",
                       ].join(" ")}
+                      style={
+                        isActive ? { color: "var(--accent-text)" } : undefined
+                      }
                     >
                       <div
                         className={[
                           "w-8 h-6 rounded-full flex items-center justify-center transition-colors",
-                          isActive
-                            ? "bg-teal-400/25 text-navy-900"
-                            : "text-neutral-500",
+                          isActive ? "" : "text-neutral-500",
                         ].join(" ")}
+                        style={
+                          isActive
+                            ? {
+                                backgroundColor: "var(--accent-soft)",
+                                color: "var(--accent-primary)",
+                              }
+                            : undefined
+                        }
                       >
                         {tab.icon}
                       </div>
-                      <span className="text-[10px] mt-0.5 leading-none tracking-tight">
+                      <span className="text-[9.5px] mt-0.5 leading-none tracking-tight">
                         {tab.label}
                       </span>
                     </Link>

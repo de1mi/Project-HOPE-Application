@@ -1,6 +1,6 @@
 # Step-by-Step Build Plan & Progress Tracker (Application Prototype)
 
-> **Status:** Living checklist · **Last updated:** 2026-12-15
+> **Status:** Living checklist · **Last updated:** 2026-12-18
 > **Repo:** https://github.com/De-ORaCle/Project-Hope-Application-Prototype (`app/`)
 > **Rule for agents:** Update this file every time a step is started (`[~]`) or completed (`[x]`), and log the corresponding work in [SESSION-LOG.md](./SESSION-LOG.md).
 
@@ -87,3 +87,4 @@
 - [x] **9.3** Redesign all 19 Financing Hub screens (`F01`–`F19`), all 4 Care & Treatment screens (`T01`–`T04`), all 5 Repayments Hub screens (`R01`–`R05`), and all Profile Hub routes (`U01`–`U05`) with consistent bottom navigation bar.
 - [x] **9.4** Eliminate route navigation latency via production static export (`out/`) and RAM-cached static serving, move remaining shell hexes into `src/styles/tokens.css`, anonymize unapproved partner bank references in public UI copy, and complete Gate 1–7 pre-deployment verification.
 - [x] **9.5** Session 29: Blue-to-Teal splash gradient, circular `PROJECT BY` Vestitude seal (`dark`/`light` tones), inline blue seal beside `Vestitude KYC` on `/signup/`, Enrollee ID Pass lockup cleanup, Turbopack dev optimization, and full **Link Partners (Womb Watchers / Spouse / Well Wisher)** sign-up (`/signup/link-partners/`), View-Only session mode, and Principal Access Control (`/profile/partner/`).
+- [x] **9.6** Session 30: Dynamic role-based theme accenting (`--accent-primary` for Blush Pink / Royal Blue / Clinical Teal) with Profile settings switcher, plus dedicated **HOPE Circle (`/circle/`)** celebratory wing (Announce Pregnancy Studio, Womb Watchers Private Feed, Care Partners Directory, Peer Support Circles & Baby Shower Planner).

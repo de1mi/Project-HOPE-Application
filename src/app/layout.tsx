@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "../styles/globals.css";
 import { LinkedPartnersProvider } from "../context/LinkedPartnersContext";
+import { ThemeAccentProvider } from "../context/ThemeAccentContext";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -42,7 +43,9 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-screen bg-navy-950 text-neutral-900"
       >
-        <LinkedPartnersProvider>{children}</LinkedPartnersProvider>
+        <LinkedPartnersProvider>
+          <ThemeAccentProvider>{children}</ThemeAccentProvider>
+        </LinkedPartnersProvider>
       </body>
     </html>
   );

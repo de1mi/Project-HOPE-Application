@@ -463,3 +463,25 @@
 - **Design System Compliance:** CSS custom properties & Tailwind tokens only ✅ | contrast pairs verified ✅ | accessible form labels & touch targets ✅
 - **Empathy & Domain Copy:** view-only governance & principal control clear ✅ | purpose-bound controlled-account rules preserved ✅
 - **Docs Updated:** `SESSION-LOG.md` ✅ | `STEP-BY-STEP.md` ✅
+
+
+
+---
+
+## 2026-12-18 · Session 30 — Dynamic Role-Based Theme Accenting & HOPE Circle (`/circle/`) Celebratory Wing
+- **Author / Agent:** Antigravity AI (Git configured as `Bukola Olapade <benjaminolapade@gmail.com>`)
+- **Scope:** Implement CEO directives for dynamic role-based theme accenting (`--accent-primary` for Blush Pink / Royal Blue / Clinical Teal) while keeping all institutional/financial Vestitude Navy surfaces calm and unchanged, and create the dedicated celebratory wing **HOPE Circle (`/circle/`)** with 4 interactive sub-tabs.
+- **Files Created / Modified:**
+  - `src/styles/tokens.css` — Added `--accent-primary`, `--accent-strong`, `--accent-soft`, `--accent-border`, `--accent-text`, and `[data-theme-accent="pink" | "blue" | "teal"]` variable sets plus explicit celebratory palette tokens.
+  - `src/context/ThemeAccentContext.tsx` & `src/app/layout.tsx` — Added `ThemeAccentProvider` deriving default accent from active role (Primary Enrollee Wife → Blush Pink `#D95D78`, Supporting Partner Spouse → Royal Blue `#1D63B8`, Neutral / Other → Clinical Teal `#0E6B74`) with `localStorage` persistence and manual override.
+  - `src/components/screens/ProfileHubViews.tsx` — Added **App Accent Theme** switcher (`Auto`, `Pink`, `Blue`, `Teal` + quick `Preview Partner` / `Switch to Wife` role preview) and accented verified role badge.
+  - `src/components/shell/MobileFrameShell.tsx` & `src/data/screensRegistry.ts` — Added dedicated **Circle** (`/circle/`, `HC01`) tab to bottom navigation and applied `--accent-primary` / `--accent-soft` to active tab states.
+  - `src/components/circle/HopeCircleView.tsx` & `src/app/circle/page.tsx` — Built the 4-tab celebratory wing with subtly anchored Vestitude badge: (A) Announce Pregnancy Studio (38s vertical explainer video placeholder + interactive Pink/Blue/Neutral card generator, share link, SVG download), (B) Womb Watchers Private Inner Circle Feed (weekly baby-size progress card, Add Womb Watcher invite form synced with `LinkedPartnersContext`, prayers & well-wishes feed), (C) Care Partners Directory (5 vetted support professionals with Message / Book Session / View Profile), and (D) Peer Support Circles + interactive Baby Shower Planner (event details, themed RSVP guest list with copyable invite link, and Baby Registry gift pledges).
+
+### Pre-Deployment Code Review — Project-Hope-Application-Prototype
+- **Commit Author:** `Bukola Olapade <benjaminolapade@gmail.com>` (verified)
+- **Target Branch / Remote:** `main` → `origin`
+- **Build & Checks:** `typecheck` (`tsc --noEmit`) ✅ | `build` (`next build` static export: 78/78 static pages including `/circle/`) ✅
+- **Deep-Link & Mobile Frame Audit:** standalone URL load ✅ | no dead-end CTAs ✅ | zero breaking changes to `/`, `/clinics`, `/financing`, `/care`, `/repayments`, `/profile` ✅
+- **Design System Compliance:** CSS custom properties & tokens only ✅ | institutional Navy & financial/escrow surfaces unchanged ✅
+- **Docs Updated:** `SESSION-LOG.md` ✅ | `STEP-BY-STEP.md` ✅

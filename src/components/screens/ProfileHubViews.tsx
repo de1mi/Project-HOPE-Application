@@ -9,6 +9,11 @@ import { formatNaira } from "../../lib/format";
 import { Button } from "../ui/Button";
 import { VestitudeLockup } from "../brand/VestitudeTrustMarks";
 import {
+  AccentPreference,
+  useThemeAccent,
+} from "../../context/ThemeAccentContext";
+import { useLinkedPartners } from "../../context/LinkedPartnersContext";
+import {
   ArrowRight,
   Award,
   Check,
@@ -22,6 +27,7 @@ import {
   Lock,
   LogOut,
   MessageCircleHeart,
+  Palette,
   QrCode,
   RotateCcw,
   ShieldCheck,
@@ -77,6 +83,10 @@ function ProfileRowCard({
 
 export function ProfileHubView({ screen }: { screen: AppScreenRoute }) {
   const route = screen.route;
+  const { preference, activeTheme, activeLabel, setPreference } =
+    useThemeAccent();
+  const { viewer, partners, loginAsPartner, loginAsPrincipal } =
+    useLinkedPartners();
   const [copiedId, setCopiedId] = useState(false);
   const [editMode, setEditMode] = useState(false);
   const [faceIdEnabled, setFaceIdEnabled] = useState(true);
@@ -131,9 +141,97 @@ export function ProfileHubView({ screen }: { screen: AppScreenRoute }) {
             <p className="text-[11px] text-neutral-600">
               adaeze.okafor@example.com | +234 803 412 8890
             </p>
-            <p className="inline-flex items-center gap-1 text-[11px] font-bold text-teal-700 pt-0.5">
+            <p
+              className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full border mt-1"
+              style={{
+                backgroundColor: "var(--accent-soft)",
+                borderColor: "var(--accent-border)",
+                color: "var(--accent-text)",
+              }}
+            >
               <Award className="w-3.5 h-3.5" />
-              <span>Vestitude KYC Verified · Enrollee</span>
+              <span>
+                {viewer.type === "principal"
+                  ? "Primary Enrollee (Wife) · KYC Verified"
+                  : `${viewer.role} · ${viewer.fullName}`}
+              </span>
+            </p>
+          </div>
+
+          {/* Role-Based Theme Accent Selector (Blush Pink / Royal Blue / Clinical Teal) */}
+          <div className="rounded-2xl bg-neutral-0 border border-neutral-200/70 shadow-[0_6px_22px_rgba(8,17,97,0.05)] p-3.5 space-y-2.5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span
+                  className="w-7 h-7 rounded-xl flex items-center justify-center border"
+                  style={{
+                    backgroundColor: "var(--accent-soft)",
+                    borderColor: "var(--accent-border)",
+                    color: "var(--accent-primary)",
+                  }}
+                >
+                  <Palette className="w-3.5 h-3.5" />
+                </span>
+                <div>
+                  <p className="text-[12px] font-bold text-navy-900 leading-tight">
+                    App Accent Theme
+                  </p>
+                  <p className="text-[10px] text-neutral-500">
+                    Active: {activeLabel} {preference === "auto" ? "(Auto by role)" : "(Custom)"}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-view-only-allow="true"
+                onClick={() => {
+                  if (viewer.type === "principal") {
+                    const spouse = partners.find((p) => p.role === "Spouse") ?? partners[0];
+                    if (spouse) loginAsPartner(spouse);
+                  } else {
+                    loginAsPrincipal();
+                  }
+                }}
+                className="px-2.5 py-1 rounded-full text-[10px] font-bold border border-navy-200 bg-navy-50 text-navy-900 hover:bg-navy-100 cursor-pointer whitespace-nowrap"
+              >
+                {viewer.type === "principal" ? "Preview Partner" : "Switch to Wife"}
+              </button>
+            </div>
+
+            <div className="grid grid-cols-4 gap-1.5">
+              {(
+                [
+                  { id: "auto", label: "Auto", swatch: "var(--accent-primary)" },
+                  { id: "pink", label: "Pink", swatch: "var(--accent-pink)" },
+                  { id: "blue", label: "Blue", swatch: "var(--accent-blue)" },
+                  { id: "teal", label: "Teal", swatch: "var(--accent-teal)" },
+                ] as { id: AccentPreference; label: string; swatch: string }[]
+              ).map((opt) => {
+                const selected = preference === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    data-view-only-allow="true"
+                    onClick={() => setPreference(opt.id)}
+                    className={[
+                      "py-1.5 px-2 rounded-xl border text-[10.5px] font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer",
+                      selected
+                        ? "bg-navy-900 text-neutral-0 border-navy-900 shadow-2xs"
+                        : "bg-neutral-50 text-neutral-700 border-neutral-200 hover:border-navy-300",
+                    ].join(" ")}
+                  >
+                    <span
+                      className="w-2.5 h-2.5 rounded-full shrink-0 ring-1 ring-neutral-0/70"
+                      style={{ backgroundColor: opt.swatch }}
+                    />
+                    <span>{opt.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-[10px] text-neutral-500 leading-snug">
+              Vestitude Navy &amp; financial escrow surfaces remain unchanged. Accent applies to active tabs, progress bars, and role badges ({activeTheme}).
             </p>
           </div>
 
